@@ -1,0 +1,24 @@
+name: simple-lab
+
+topology:
+  nodes:
+    client1:
+      kind: linux
+      image: alpine:latest
+
+    client2:
+      kind: linux
+      image: alpine:latest
+
+    server:
+      kind: linux
+      image: alpine:latest
+
+  links:
+    - endpoints:
+        - client1:eth1
+        - server:eth1
+
+    - endpoints:
+        - client2:eth1
+        - server:eth2

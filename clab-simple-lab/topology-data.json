@@ -1,0 +1,148 @@
+{
+  "name": "simple-lab",
+  "type": "clab",
+  "clab": {
+    "config": {
+      "prefix": "clab",
+      "mgmt": {
+        "network": "clab",
+        "bridge": "br-53c260a039f3",
+        "ipv4-subnet": "172.20.20.0/24",
+        "ipv4-gw": "172.20.20.1",
+        "ipv6-subnet": "3fff:172:20:20::/64",
+        "ipv6-gw": "3fff:172:20:20::1",
+        "external-access": true
+      }
+    }
+  },
+  "ssh-pub-keys": [],
+  "nodes": {
+    "client1": {
+      "index": "0",
+      "shortname": "client1",
+      "longname": "clab-simple-lab-client1",
+      "fqdn": "client1.simple-lab.io",
+      "group": "",
+      "labdir": "/home/hp/network-project/clab-simple-lab/client1",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.3",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::3",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-53c260a039f3",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/hp/network-project/clab-simple-lab/client1",
+        "clab-node-longname": "clab-simple-lab-client1",
+        "clab-node-name": "client1",
+        "clab-node-type": "",
+        "clab-owner": "hp",
+        "clab-topo-file": "/home/hp/network-project/lab.clab.yml",
+        "containerlab": "simple-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "client2": {
+      "index": "1",
+      "shortname": "client2",
+      "longname": "clab-simple-lab-client2",
+      "fqdn": "client2.simple-lab.io",
+      "group": "",
+      "labdir": "/home/hp/network-project/clab-simple-lab/client2",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.2",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::2",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-53c260a039f3",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/hp/network-project/clab-simple-lab/client2",
+        "clab-node-longname": "clab-simple-lab-client2",
+        "clab-node-name": "client2",
+        "clab-node-type": "",
+        "clab-owner": "hp",
+        "clab-topo-file": "/home/hp/network-project/lab.clab.yml",
+        "containerlab": "simple-lab"
+      },
+      "port-bindings": [
+      ]
+    },
+    "server": {
+      "index": "2",
+      "shortname": "server",
+      "longname": "clab-simple-lab-server",
+      "fqdn": "server.simple-lab.io",
+      "group": "",
+      "labdir": "/home/hp/network-project/clab-simple-lab/server",
+      "kind": "linux",
+      "image": "alpine:latest",
+      "mgmt-net": "",
+      "mgmt-intf": "",
+      "mgmt-ipv4-address": "172.20.20.4",
+      "mgmt-ipv4-prefix-length": 24,
+      "mgmt-ipv6-address": "3fff:172:20:20::4",
+      "mgmt-ipv6-prefix-length": 64,
+      "mac-address": "",
+      "labels": {
+        "clab-mgmt-net-bridge": "br-53c260a039f3",
+        "clab-node-group": "",
+        "clab-node-kind": "linux",
+        "clab-node-lab-dir": "/home/hp/network-project/clab-simple-lab/server",
+        "clab-node-longname": "clab-simple-lab-server",
+        "clab-node-name": "server",
+        "clab-node-type": "",
+        "clab-owner": "hp",
+        "clab-topo-file": "/home/hp/network-project/lab.clab.yml",
+        "containerlab": "simple-lab"
+      },
+      "port-bindings": [
+      ]
+    }
+  },
+  "links": [
+    {
+      "endpoints": {
+        "a": {
+          "node": "client1",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:5e:56:87",
+          "peer": "z"
+        },
+        "z": {
+          "node": "server",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:44:58:4d",
+          "peer": "a"
+        }
+      }
+    },
+    {
+      "endpoints": {
+        "a": {
+          "node": "client2",
+          "interface": "eth1",
+          "mac": "aa:c1:ab:ae:7f:50",
+          "peer": "z"
+        },
+        "z": {
+          "node": "server",
+          "interface": "eth2",
+          "mac": "aa:c1:ab:81:7c:21",
+          "peer": "a"
+        }
+      }
+    }
+  ]
+}
